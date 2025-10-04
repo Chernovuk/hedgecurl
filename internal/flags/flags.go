@@ -2,11 +2,30 @@ package flags
 
 import (
 	"flag"
+	"fmt"
+	"io"
 	"time"
 )
 
+type Timeout time.Duration
+
+func (t *Timeout) String() string {
+	return time.Duration(*t).String()
+}
+
+func (t *Timeout) Set(val string) error {
+	val += "s"
+	tVal, err := time.ParseDuration(val)
+	if err != nil {
+		return fmt.Errorf("wrong timeout value: %v", err)
+	}
+	*t = Timeout(tVal)
+
+	return nil
+}
+
 var (
-	TimeoutFlag time.Duration
+	TimeoutFlag Timeout = Timeout(15 * time.Second)
 	HelpFlag    bool
 )
 
@@ -18,16 +37,14 @@ const (
 )
 
 func Init() {
-	flag.DurationVar(
+	flag.Var(
 		&TimeoutFlag,
 		"timeout",
-		defaultTimeout,
 		timeoutUsage,
 	)
-	flag.DurationVar(
+	flag.Var(
 		&TimeoutFlag,
 		"t",
-		defaultTimeout,
 		timeoutUsage,
 	)
 
