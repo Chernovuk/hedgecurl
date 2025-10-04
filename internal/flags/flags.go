@@ -34,3 +34,10 @@ func Init() {
 	flag.BoolVar(&HelpFlag, "help", false, helpUsage)
 	flag.BoolVar(&HelpFlag, "h", false, helpUsage)
 }
+
+func ShowHelpMessage(w io.Writer) error {
+	if _, err := io.WriteString(w, "this is help\n"); err != nil {
+		return fmt.Errorf("writing to %v: %v", w, err)
+	}
+	return nil
+}
