@@ -53,7 +53,18 @@ func Init() {
 }
 
 func ShowHelpMessage(w io.Writer) error {
-	if _, err := io.WriteString(w, "this is help\n"); err != nil {
+	helpMsg := `
+	This is a hedgecurl programme, used to asinchroniously access
+	websites specified as arguments to the programme in command line.
+	Example: ./hedgecurl https://go.dev/tour/welcome/1 https://en.wikipedia.org/wiki/Hash_table
+	Prints out response body only of the url that responded first.
+	If you would like to set up timeout for all of the requests, use -t, --timeout flag.
+	Example: ./hedgecurl -t 5 https://go.dev/tour/welcome/1
+	Timeout will be set to 5 seconds.
+	To print out this help message, use -h, --help flag.
+	Note: All flags should be specified before url arguments.
+	`
+	if _, err := io.WriteString(w, helpMsg); err != nil {
 		return fmt.Errorf("writing to %v: %v", w, err)
 	}
 	return nil
