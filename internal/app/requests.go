@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"fmt"
+	"io"
 	"net/http"
 )
 
@@ -27,4 +28,11 @@ func requestURL(ctx context.Context, url string) *response {
 		resp.resp = *httpResp
 		return &resp
 	}
+}
+
+func printResult(res *response, w io.Writer) error {
+	if err := res.resp.Write(w); err != nil {
+		return err
+	}
+	return nil
 }
