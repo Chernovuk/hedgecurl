@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -29,7 +30,11 @@ func main() {
 	err := app.Start(ctx, flag.Args())
 	if err != nil {
 		logMsg := fmt.Sprintf("operation of hedgecurl: %v", err)
-		logger.Error(logMsg)
+		if errors.Is(err, context.DeadlineExceeded) {
+			logger.Warn(logMsg)
+		} else {
+			logger.Error(logMsg)
+		}
 
 		msg := fmt.Sprintf("%s failed to wield successful result due to: %v", os.Args[0], err)
 		writeTrouble(out, logger, msg)
