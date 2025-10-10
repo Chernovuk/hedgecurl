@@ -48,12 +48,11 @@ func (a *App) Start(ctx context.Context, urls []string) error {
 	for {
 		select {
 		case <-ctx.Done():
-			a.logger.Warn("timeout exceeded")
 			return fmt.Errorf("%w", ctx.Err())
 		case resp := <-responses:
 			n--
 			if resp.err != nil {
-				msg := fmt.Sprintf("request to %s finished with an error %v: ", resp.resp.Request.URL, resp.err)
+				msg := fmt.Sprintf("request %v: ", resp.err)
 				a.logger.Warn(msg)
 				continue
 			}
