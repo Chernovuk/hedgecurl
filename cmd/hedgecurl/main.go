@@ -7,8 +7,10 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"time"
 
 	"github.com/Chernovuk/hedgecurl/internal/app"
+	"github.com/Chernovuk/hedgecurl/internal/flags"
 )
 
 func main() {
@@ -16,7 +18,7 @@ func main() {
 	out := os.Stdout
 
 	app := app.Setup(logger, out)
-	ctx, cancel := context.WithCancel(context.Background())
+	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(flags.TimeoutFlag))
 	defer cancel()
 	if len(flag.Args()) == 0 {
 		msg := "at least one url should be provided"
